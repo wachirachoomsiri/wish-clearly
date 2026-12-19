@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# Dry runs on the private uniz.host repo: kept locally only, never committed (they quote private code and decisions).
+tests/results/*/R1-*.md
+tests/results/*/R1n-*.md

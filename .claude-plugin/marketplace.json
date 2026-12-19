@@ -1,0 +1,15 @@
+{
+  "name": "wish-clearly",
+  "description": "Marketplace for the wish-clearly skills plugin",
+  "owner": {
+    "name": "Wachira"
+  },
+  "plugins": [
+    {
+      "name": "wish-clearly",
+      "description": "Front-load every question before long autonomous work, and keep the user's words verbatim across agent hand-offs. Runs alongside superpowers.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+model Server {
+  id               String    @id @default(auto()) @map("_id") @db.ObjectId
+  game             String    // "minecraft" | "palworld"
+  status           String    // RUNNING | STOPPED | SLEEPING | STARTING
+  autoSleep        Boolean   @default(false) // starter/pro opt-in, see spec 2026-11-02
+  lastPlayerSeenAt DateTime?
+  sleptAt          DateTime?
+  startedAt        DateTime
+  planId           String    @db.ObjectId
+  plan             Plan      @relation(fields: [planId], references: [id])
+}
+model Plan {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  tier String // free | starter | pro
+}

@@ -1,0 +1,17 @@
+{
+  "name": "wish-clearly",
+  "description": "Front-load every question with examples and recommended answers before long autonomous work, and pass the user's words verbatim across agent hand-offs. Built to run alongside superpowers.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Wachira"
+  },
+  "keywords": [
+    "skills",
+    "superpowers",
+    "clarification",
+    "requirements",
+    "subagents",
+    "handoff"
+  ],
+  "license": "MIT"
+}

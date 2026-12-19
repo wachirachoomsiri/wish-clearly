@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# SessionStart hook for wish-clearly: injects hooks/bootstrap.md as context.
+set -u
+dir="${BASH_SOURCE[0]%/*}"
+[ "$dir" = "${BASH_SOURCE[0]}" ] && dir="."
+content=""
+if [ -r "$dir/bootstrap.md" ]; then
+  IFS= read -r -d '' content < "$dir/bootstrap.md" || true
+fi
+[ -n "$content" ] || exit 0
+s=$content
+s="${s//\\/\\\\}"
+s="${s//\"/\\\"}"
+s="${s//$'\r'/\\r}"
+s="${s//$'\n'/\\n}"
+s="${s//$'\t'/\\t}"
+trap '' PIPE
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$s" 2>/dev/null || true
+else
+  printf '{\n  "additionalContext": "%s"\n}\n' "$s" 2>/dev/null || true
+fi
+exit 0

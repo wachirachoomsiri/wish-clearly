@@ -1,0 +1,22 @@
+{
+  "name": "wish-clearly",
+  "version": "0.1.0",
+  "description": "Front-load every question before autonomous work, and keep the user's words verbatim across agent hand-offs. Runs alongside superpowers.",
+  "type": "module",
+  "main": ".opencode/plugins/wish-clearly.js",
+  "files": [
+    ".opencode",
+    "hooks",
+    "skills",
+    "index.js",
+    ".claude-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode-plugin",
+    "skills",
+    "superpowers"
+  ],
+  "license": "MIT"
+}
